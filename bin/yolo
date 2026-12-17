@@ -491,7 +491,14 @@ if [ "$USE_NVIDIA" -eq 1 ]; then
     NVIDIA_ARGS+=(--security-opt "label=disable")
 fi
 
-podman run --log-driver=none -it --rm \
+# Allocate a TTY only if we have one: without it (e.g. `echo prompt | yolo -p
+# > reply`) podman warns, and -t would merge stderr into stdout and add CRs
+TTY_ARGS=(-i)
+if [ -t 0 ] && [ -t 1 ]; then
+    TTY_ARGS+=(-t)
+fi
+
+podman run --log-driver=none "${TTY_ARGS[@]}" --rm \
     --userns=keep-id:uid=1000,gid=1000 \
     --name="$name" \
     -v "$CLAUDE_MOUNT" \

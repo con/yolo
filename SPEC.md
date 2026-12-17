@@ -266,7 +266,7 @@ Flags: `--json` (full report), `--quiet` (exit code only), `--alloc-mib N`.
 | Argument       | Value                       | Purpose                         |
 |----------------|-----------------------------|---------------------------------|
 | `--log-driver` | `none`                      | No container logging            |
-| `-it`          | —                           | Interactive + TTY               |
+| `-i`, `-t`     | —                           | Interactive; TTY only if on one |
 | `--rm`         | —                           | Auto-remove on exit             |
 | `--userns`     | `keep-id:uid=1000,gid=1000` | Map host UID/GID to 1000 (node) |
 | `--name`       | generated                   | Container name from PWD + PID   |
