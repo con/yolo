@@ -288,6 +288,26 @@ EOF
     assert_success
 }
 
+@test "tty: no -t when stdin/stdout are not terminals (bats runs without one)" {
+    run_yolo
+    assert_success
+    run grep -x -- "-i" <<< "$(get_podman_args)"
+    assert_success
+    run grep -x -e "-t" -e "-it" <<< "$(get_podman_args)"
+    assert_failure
+}
+
+@test "tty: -t is added when stdin and stdout are terminals" {
+    # util-linux script(1) gives the command a pty; BSD script has other options
+    script --version 2>/dev/null | grep -q util-linux || skip "needs util-linux script"
+    cd "$TEST_REPO"
+    export HOME="$TEST_HOME" PATH="$TEST_BIN:$PATH" XDG_CONFIG_HOME="$TEST_HOME/.config"
+    run script -qec "bash '$YOLO_BIN'" /dev/null
+    assert_success
+    run grep -x -- "-t" <<< "$(get_podman_args)"
+    assert_success
+}
+
 # ── Config template ───────────────────────────────────────────────
 
 @test "--install-config: output contains user-wide config path reference" {
